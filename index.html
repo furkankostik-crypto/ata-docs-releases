@@ -82,6 +82,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -89,6 +90,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -227,6 +229,48 @@
 
     .btn-nav:hover {
       background: var(--primary-hover);
+    }
+
+    /* Mobile quick-nav strip */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface-nav);
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .mobile-nav a:active {
+      color: var(--primary);
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
     }
 
     /* Hero */
@@ -603,6 +647,529 @@
       color: #93C5FD;
     }
 
+    /* Screenshot Gallery */
+    .screens-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .screen-slide {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .screen-slide:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .screen-slide:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .mini-phone {
+      width: 100%;
+      background: #0D213A;
+      border-radius: 26px;
+      padding: 8px;
+      box-shadow: 0 14px 28px -12px rgba(13, 33, 58, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-screen {
+      --ms-bg: #F4F6FA;
+      --ms-surface: #FFFFFF;
+      --ms-subtle: #EDF2F7;
+      --ms-border: #DCE4EE;
+      --ms-text: #0F172A;
+      --ms-secondary: #334155;
+      --ms-muted: #526277;
+      --ms-primary: #0B4EA2;
+      --ms-primary-soft: #EBF3FC;
+      --ms-amber-bg: #FFFBEB;
+      --ms-amber-border: #F59E0B;
+      --ms-amber-text: #92400E;
+      --ms-green: #059669;
+      background: var(--ms-bg);
+      color: var(--ms-text);
+      border-radius: 19px;
+      overflow: hidden;
+      border: 1px solid var(--ms-border);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    [data-theme="dark"] .mini-screen:not(.force-dark) {
+      --ms-bg: #0B1120;
+      --ms-surface: #131C31;
+      --ms-subtle: #1A2540;
+      --ms-border: #22304A;
+      --ms-text: #F1F5F9;
+      --ms-secondary: #CBD5E1;
+      --ms-muted: #94A3B8;
+      --ms-primary: #60A5FA;
+      --ms-primary-soft: rgba(37, 99, 235, 0.18);
+      --ms-amber-bg: #1C1A14;
+      --ms-amber-border: #F59E0B;
+      --ms-amber-text: #FBBF24;
+      --ms-green: #34D399;
+    }
+
+    .mini-screen.force-dark {
+      --ms-bg: #0B1120;
+      --ms-surface: #131C31;
+      --ms-subtle: #1A2540;
+      --ms-border: #22304A;
+      --ms-text: #F1F5F9;
+      --ms-secondary: #CBD5E1;
+      --ms-muted: #94A3B8;
+      --ms-primary: #60A5FA;
+      --ms-primary-soft: rgba(37, 99, 235, 0.18);
+      --ms-amber-bg: #1C1A14;
+      --ms-amber-border: #F59E0B;
+      --ms-amber-text: #FBBF24;
+      --ms-green: #34D399;
+    }
+
+    .ms-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px 4px;
+      background: var(--ms-surface);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ms-muted);
+    }
+
+    .ms-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px 9px;
+      background: var(--ms-surface);
+      border-bottom: 1px solid var(--ms-border);
+    }
+
+    .ms-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--ms-subtle);
+      border: 1px solid var(--ms-border);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ms-text);
+    }
+
+    .ms-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ms-green);
+      flex-shrink: 0;
+    }
+
+    .ms-tabs-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ms-primary);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ms-primary);
+    }
+
+    .ms-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .ms-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--ms-surface);
+      border: 1px solid var(--ms-border);
+      color: var(--ms-muted);
+      font-size: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .ms-search strong {
+      color: var(--ms-text);
+      font-weight: 600;
+    }
+
+    .ms-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ms-muted);
+      margin-top: 2px;
+    }
+
+    .ms-manual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .ms-manual-card {
+      background: var(--ms-surface);
+      border: 1px solid var(--ms-border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .ms-manual-card strong {
+      display: block;
+      font-size: 11px;
+      color: var(--ms-primary);
+    }
+
+    .ms-manual-card span {
+      display: block;
+      font-size: 8.5px;
+      color: var(--ms-muted);
+      margin-top: 1px;
+    }
+
+    .ms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--ms-surface);
+      border: 1px solid var(--ms-border);
+    }
+
+    .ms-row-main {
+      min-width: 0;
+    }
+
+    .ms-row-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ms-primary);
+    }
+
+    .ms-row-title {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ms-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ms-row-sub {
+      display: block;
+      font-size: 8.5px;
+      color: var(--ms-muted);
+    }
+
+    .ms-doc-card {
+      background: var(--ms-surface);
+      border: 1px solid var(--ms-border);
+      border-radius: 9px;
+      padding: 9px;
+    }
+
+    .ms-doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .ms-eff {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: var(--ms-amber-bg);
+      color: var(--ms-amber-text);
+      border: 1px solid var(--ms-amber-border);
+    }
+
+    .ms-doc-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ms-text);
+      margin-bottom: 6px;
+    }
+
+    .ms-caution {
+      padding: 6px 7px;
+      border-radius: 6px;
+      background: var(--ms-amber-bg);
+      border-left: 2.5px solid var(--ms-amber-border);
+      font-size: 9px;
+      color: var(--ms-amber-text);
+      margin-bottom: 6px;
+    }
+
+    .ms-step {
+      display: flex;
+      gap: 5px;
+      font-size: 9.2px;
+      color: var(--ms-secondary);
+      margin-top: 4px;
+    }
+
+    .ms-step span:first-child {
+      font-family: var(--font-mono);
+      color: var(--ms-muted);
+      font-weight: 600;
+    }
+
+    .ms-pdf-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--ms-surface);
+      border: 1px solid var(--ms-border);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ms-text);
+      margin-top: auto;
+    }
+
+    .ms-pdf-tag {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: var(--ms-primary-soft);
+      color: var(--ms-primary);
+      margin-right: 5px;
+    }
+
+    .screen-caption h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .screen-caption p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .screen-zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    [data-theme="dark"] .screen-zoom-hint {
+      color: #60A5FA;
+    }
+
+    .carousel-dots {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--primary);
+    }
+
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 17, 32, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      width: 100%;
+      max-width: 390px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .lightbox-head p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .lightbox-close {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lightbox-stage .mini-screen {
+      min-height: 420px;
+      font-size: 12px;
+    }
+
+    /* Mobile sticky bottom CTA */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--surface-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.22s ease;
+    }
+
+    .mobile-sticky-cta.visible {
+      transform: translateY(0);
+    }
+
+    .sticky-info {
+      min-width: 0;
+    }
+
+    .sticky-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .sticky-info span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
     /* Sections */
     .section {
       padding: 72px 0;
@@ -885,6 +1452,12 @@
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .screens-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 960px) {
       .hero-grid {
         grid-template-columns: 1fr;
@@ -905,14 +1478,61 @@
     }
 
     @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+      .topbar-inner {
+        height: 60px;
+      }
+      .icon-btn,
+      .btn-nav {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .btn-nav {
+        padding: 0 14px;
+      }
       .nav-links {
         display: none;
       }
+      .mobile-nav {
+        display: block;
+      }
       .hero {
-        padding: 36px 0 48px;
+        padding: 28px 0 42px;
       }
       .section {
-        padding: 52px 0;
+        padding: 48px 0;
+      }
+      .screens-section-inner {
+        padding: 0;
+      }
+      .screens-section-inner .section-head {
+        padding: 0 16px;
+        margin-bottom: 24px;
+      }
+      .screens-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 4px 16px 12px;
+        scrollbar-width: none;
+      }
+      .screens-track::-webkit-scrollbar {
+        display: none;
+      }
+      .screen-slide {
+        flex: 0 0 84%;
+        scroll-snap-align: center;
+        padding: 14px;
+      }
+      .screen-slide:hover {
+        transform: none;
+      }
+      .carousel-dots {
+        display: flex;
       }
       .feature-grid,
       .security-grid,
@@ -921,8 +1541,28 @@
         grid-template-columns: 1fr;
       }
       .cta-row .btn-primary,
-      .cta-row .btn-secondary {
+      .cta-row .btn-secondary,
+      .release-actions .btn-primary,
+      .release-actions .btn-secondary {
         width: 100%;
+      }
+      .mobile-sticky-cta {
+        display: flex;
+      }
+      body.has-sticky-cta {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 420px) {
+      .topbar .version-pill {
+        display: none;
+      }
+      .phone-frame {
+        max-width: 300px;
+      }
+      .screen-slide {
+        flex: 0 0 88%;
       }
     }
 
@@ -958,6 +1598,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Sayfa içi bağlantılar">
+        <a href="#ekranlar">Ekranlar</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#guvenlik">Güvenlik</a>
         <a href="#kurulum">Kurulum</a>
@@ -984,6 +1625,15 @@
         </a>
       </div>
     </div>
+    <nav class="mobile-nav" aria-label="Hızlı bölüm menüsü">
+      <div class="mobile-nav-inner">
+        <a href="#ekranlar">Ekranlar</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#guvenlik">Güvenlik</a>
+        <a href="#kurulum">Kurulum</a>
+        <a href="#surum">Sürüm</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -1107,6 +1757,209 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ekranlar">
+      <div class="container screens-section-inner">
+        <div class="section-head">
+          <div class="section-kicker">Uygulama Ekranları</div>
+          <h2>Gerçek saha akışına göre tasarlanmış arayüz</h2>
+          <p class="section-desc">
+            Ana ekrandan ATA bölüm ağacına, doküman okuyucudan gece kokpit moduna kadar her ekran tek elle hızlı kullanım için optimize edildi. Büyütmek için bir ekrana dokunun.
+          </p>
+        </div>
+
+        <div class="screens-track" id="screens-track">
+          <button class="screen-slide" type="button" data-screen-title="Ana Ekran &amp; Filo Seçimi" data-screen-desc="Kuyruk numarasıyla hızlı arama, şirket/uçak seçici ve AMM, IPC, FIM kısayol kartları.">
+            <div class="mini-phone">
+              <div class="mini-screen">
+                <div class="ms-status"><span>09:41</span><span>ATA Docs</span><span>5G</span></div>
+                <div class="ms-topbar">
+                  <span class="ms-pill"><span class="ms-dot"></span>B737-800</span>
+                  <span class="ms-pill">THY</span>
+                </div>
+                <div class="ms-body">
+                  <div class="ms-search">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <strong>TC-JHG</strong>
+                  </div>
+                  <div class="ms-label">Dokümanlar</div>
+                  <div class="ms-manual-grid">
+                    <div class="ms-manual-card"><strong>AMM</strong><span>Rev 142</span></div>
+                    <div class="ms-manual-card"><strong>IPC</strong><span>Rev 139</span></div>
+                    <div class="ms-manual-card"><strong>FIM</strong><span>Rev 140</span></div>
+                  </div>
+                  <div class="ms-label">Son Açılanlar</div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">AMM 27-51-00</span>
+                      <span class="ms-row-title">Trailing Edge Flap Actuator</span>
+                    </div>
+                  </div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">IPC 32-41-11</span>
+                      <span class="ms-row-title">Main Wheel Brake Assembly</span>
+                    </div>
+                  </div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">FIM 29-11</span>
+                      <span class="ms-row-title">Hydraulic System A Low Press</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Ana Ekran &amp; Filo Seçimi</h3>
+              <p>Kuyruk arama, hızlı manuel kartları ve son açılan dokümanlar.</p>
+              <span class="screen-zoom-hint">Büyütmek için dokun</span>
+            </div>
+          </button>
+
+          <button class="screen-slide" type="button" data-screen-title="ATA Bölüm Ağacı (TOC)" data-screen-desc="İçindekiler filtresi, çoklu sekme sayacı ve hiyerarşik ATA bölüm gezintisi.">
+            <div class="mini-phone">
+              <div class="mini-screen">
+                <div class="ms-status"><span>09:41</span><span>ATA Docs</span><span>5G</span></div>
+                <div class="ms-topbar">
+                  <span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    <span class="ms-pill">AMM</span>
+                  </span>
+                  <span class="ms-tabs-badge">3</span>
+                </div>
+                <div class="ms-body">
+                  <div class="ms-search">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span>ATA veya başlık filtrele…</span>
+                  </div>
+                  <div class="ms-label">B737-800 · AMM Bölümleri</div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">ATA 24</span>
+                      <span class="ms-row-title">Electrical Power</span>
+                      <span class="ms-row-sub">12 alt başlık</span>
+                    </div>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">ATA 27</span>
+                      <span class="ms-row-title">Flight Controls</span>
+                      <span class="ms-row-sub">18 alt başlık</span>
+                    </div>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">ATA 29</span>
+                      <span class="ms-row-title">Hydraulic Power</span>
+                      <span class="ms-row-sub">9 alt başlık</span>
+                    </div>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                  <div class="ms-row">
+                    <div class="ms-row-main">
+                      <span class="ms-row-code">ATA 32</span>
+                      <span class="ms-row-title">Landing Gear</span>
+                      <span class="ms-row-sub">14 alt başlık</span>
+                    </div>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>ATA Bölüm Ağacı (TOC)</h3>
+              <p>Anlık filtreleme ve çoklu sekme desteğiyle hızlı gezinme.</p>
+              <span class="screen-zoom-hint">Büyütmek için dokun</span>
+            </div>
+          </button>
+
+          <button class="screen-slide" type="button" data-screen-title="Doküman Okuyucu &amp; PDF" data-screen-desc="Mobil uyumlu prosedür adımları, uyarı kutuları, geçerlilik etiketleri ve yerleşik PDF görüntüleyici.">
+            <div class="mini-phone">
+              <div class="mini-screen">
+                <div class="ms-status"><span>09:41</span><span>ATA Docs</span><span>5G</span></div>
+                <div class="ms-topbar">
+                  <span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    <span class="ms-pill">TASK 27-51</span>
+                  </span>
+                  <span class="ms-tabs-badge">3</span>
+                </div>
+                <div class="ms-body">
+                  <div class="ms-doc-card">
+                    <div class="ms-doc-meta">
+                      <span class="ms-row-code">27-51-00-400-801</span>
+                      <span class="ms-eff">EFF: ALL</span>
+                    </div>
+                    <div class="ms-doc-title">Trailing Edge Flap Actuator — Installation</div>
+                    <div class="ms-caution">
+                      <strong>CAUTION:</strong> Make sure hydraulic system A and B are depressurized before work.
+                    </div>
+                    <div class="ms-step"><span>1.</span><span>Verify circuit breakers are open and collared per AMM 27-51-00.</span></div>
+                    <div class="ms-step"><span>2.</span><span>Install spherical bearing and torque attach bolts to limit.</span></div>
+                    <div class="ms-step"><span>3.</span><span>Connect hydraulic lines and check for leaks at operating pressure.</span></div>
+                  </div>
+                  <div class="ms-pdf-bar">
+                    <span><span class="ms-pdf-tag">PDF</span>Figure 401 — Assembly</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted)" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Doküman Okuyucu &amp; PDF</h3>
+              <p>Temiz prosedür adımları, uyarı blokları ve yerleşik PDF şemalar.</p>
+              <span class="screen-zoom-hint">Büyütmek için dokun</span>
+            </div>
+          </button>
+
+          <button class="screen-slide" type="button" data-screen-title="Gece Kokpit Modu" data-screen-desc="Gece vardiyasında göz yormayan koyu kokpit paleti ve yüksek kontrastlı FIM arıza izolasyon görünümü.">
+            <div class="mini-phone">
+              <div class="mini-screen force-dark">
+                <div class="ms-status"><span>02:18</span><span>ATA Docs</span><span>5G</span></div>
+                <div class="ms-topbar">
+                  <span class="ms-pill"><span class="ms-dot"></span>FIM · NIGHT</span>
+                  <span class="ms-tabs-badge">2</span>
+                </div>
+                <div class="ms-body">
+                  <div class="ms-doc-card">
+                    <div class="ms-doc-meta">
+                      <span class="ms-row-code">FIM 27-51 TASK 801</span>
+                      <span class="ms-eff">DARK</span>
+                    </div>
+                    <div class="ms-doc-title">Flap Asymmetry Fault Isolation</div>
+                    <div class="ms-caution">
+                      <strong>CAUTION:</strong> Ensure flap area is clear of personnel and equipment.
+                    </div>
+                    <div class="ms-step"><span>A.</span><span>Check FSEU built-in test fault code on maintenance panel.</span></div>
+                    <div class="ms-step"><span>B.</span><span>Inspect left and right skew sensors for connector corrosion.</span></div>
+                    <div class="ms-step"><span>C.</span><span>Perform functional test per AMM 27-51-00-710-801.</span></div>
+                  </div>
+                  <div class="ms-pdf-bar">
+                    <span><span class="ms-pdf-tag">PDF</span>Wiring Ref — 27-51-11</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted)" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Gece Kokpit Modu</h3>
+              <p>Karanlık hangar ve gece vardiyası için göz yormayan koyu tema.</p>
+              <span class="screen-zoom-hint">Büyütmek için dokun</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="carousel-dots" aria-label="Ekran seçici">
+          <button class="carousel-dot active" type="button" aria-label="1. ekran: Ana Ekran"></button>
+          <button class="carousel-dot" type="button" aria-label="2. ekran: ATA Bölüm Ağacı"></button>
+          <button class="carousel-dot" type="button" aria-label="3. ekran: Doküman Okuyucu"></button>
+          <button class="carousel-dot" type="button" aria-label="4. ekran: Gece Kokpit Modu"></button>
         </div>
       </div>
     </section>
@@ -1308,6 +2161,7 @@
     <div class="container footer-inner">
       <div>ATA Docs • Uçak bakım dokümantasyonu için mobil Android istemcisi.</div>
       <div class="footer-links">
+        <a href="#ekranlar">Ekranlar</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#guvenlik">Güvenlik</a>
         <a href="#kurulum">Kurulum</a>
@@ -1315,6 +2169,39 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-label="Hızlı indirme çubuğu">
+    <div class="sticky-info">
+      <strong>ATA Docs</strong>
+      <span data-version>v1.0.0</span>
+    </div>
+    <a class="sticky-btn" data-download-link href="https://github.com/furkankostik-crypto/ata-docs-releases/releases/download/v1.0.0/ata-docs-v1.0.0.apk">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      APK İndir
+    </a>
+  </div>
+
+  <div class="lightbox" id="screen-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="lightbox-title">Ekran Önizlemesi</h3>
+          <p id="lightbox-desc"></p>
+        </div>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1346,6 +2233,82 @@
         applyTheme(next);
         localStorage.setItem("ata-docs-theme", next);
       });
+
+      // Screenshot carousel pagination dots (mobile)
+      const track = document.getElementById("screens-track");
+      const slides = track ? Array.from(track.querySelectorAll(".screen-slide")) : [];
+      const dots = Array.from(document.querySelectorAll("#carousel-dots .carousel-dot"));
+
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener("click", function () {
+          if (!slides[idx]) return;
+          slides[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+      });
+
+      if (track && slides.length && "IntersectionObserver" in window) {
+        const slideObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const idx = slides.indexOf(entry.target);
+            if (idx === -1) return;
+            dots.forEach(function (d, i) {
+              d.classList.toggle("active", i === idx);
+            });
+          });
+        }, { root: track, threshold: 0.6 });
+        slides.forEach(function (s) { slideObserver.observe(s); });
+      }
+
+      // Lightbox zoom modal for screenshot previews
+      const lightbox = document.getElementById("screen-lightbox");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxDesc = document.getElementById("lightbox-desc");
+      const lightboxStage = document.getElementById("lightbox-stage");
+      const lightboxClose = document.getElementById("lightbox-close");
+      let lastTrigger = null;
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.hidden = true;
+        lightboxStage.innerHTML = "";
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      slides.forEach(function (slide) {
+        slide.addEventListener("click", function () {
+          const phone = slide.querySelector(".mini-phone");
+          if (!phone) return;
+          lastTrigger = slide;
+          lightboxTitle.textContent = slide.getAttribute("data-screen-title") || "Ekran Önizlemesi";
+          lightboxDesc.textContent = slide.getAttribute("data-screen-desc") || "";
+          lightboxStage.innerHTML = "";
+          lightboxStage.appendChild(phone.cloneNode(true));
+          lightbox.hidden = false;
+          lightbox.classList.add("open");
+          lightboxClose.focus();
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+      });
+
+      // Sticky bottom CTA on mobile after hero button scrolls out
+      const heroBtn = document.getElementById("hero-download-btn");
+      const stickyCta = document.getElementById("mobile-sticky-cta");
+      if (heroBtn && stickyCta && "IntersectionObserver" in window) {
+        const ctaObserver = new IntersectionObserver(function (entries) {
+          const show = !entries[0].isIntersecting;
+          stickyCta.classList.toggle("visible", show);
+          document.body.classList.toggle("has-sticky-cta", show);
+        }, { threshold: 0 });
+        ctaObserver.observe(heroBtn);
+      }
 
       // Hydrate latest release info from GitHub Releases API
       fetch("https://api.github.com/repos/furkankostik-crypto/ata-docs-releases/releases/latest")
