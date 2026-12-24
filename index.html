@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATA Docs — Android İndir</title>
+  <meta name="description" content="Uçak bakım dokümanları için mobil Android uygulaması. En güncel sürümü güvenle indirin.">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121c30;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-text: #06131f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(0.99); }
+    .meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .steps {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+    .steps h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .steps ol {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      display: grid;
+      gap: 6px;
+    }
+    .footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">ATA</div>
+    <h1>ATA Docs</h1>
+    <p class="subtitle">Uçak bakım dokümanları için Android uygulaması</p>
+    <div class="badge" id="version-badge">v1.0.0</div>
+
+    <a class="btn" id="download-btn" href="https://github.com/furkankostik-crypto/ata-docs-releases/releases/download/v1.0.0/ata-docs-v1.0.0.apk">
+      Android APK İndir
+    </a>
+    <p class="meta" id="meta-text">Android 8.0 ve üzeri • Doğrudan güvenli indirme</p>
+
+    <section class="steps">
+      <h2>Kurulum</h2>
+      <ol>
+        <li>Yukarıdaki butona dokunarak APK dosyasını indir.</li>
+        <li>İndirilen dosyayı aç ve gerekirse yükleme izni ver.</li>
+        <li>Uygulamayı açıp kendi yetkili hesabınla giriş yap.</li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      Yeni sürümler uygulama içinden otomatik bildirilir. ·
+      <a href="https://github.com/furkankostik-crypto/ata-docs-releases/releases">Tüm sürümler</a>
+    </footer>
+  </main>
+
+  <script>
+    fetch("https://api.github.com/repos/furkankostik-crypto/ata-docs-releases/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        const apk = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+        if (!apk) return;
+        document.getElementById("version-badge").textContent = rel.tag_name;
+        document.getElementById("download-btn").href = apk.browser_download_url;
+        if (apk.size > 0) {
+          const mb = (apk.size / (1024 * 1024)).toFixed(1).replace(".", ",");
+          document.getElementById("meta-text").textContent =
+            "Android 8.0 ve üzeri • " + mb + " MB";
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
