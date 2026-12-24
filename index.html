@@ -18,7 +18,7 @@
       --bg: #F4F6FA;
       --surface: #FFFFFF;
       --surface-subtle: #EDF2F7;
-      --surface-nav: rgba(255, 255, 255, 0.86);
+      --surface-nav: rgba(255, 255, 255, 0.88);
       --border: #DCE4EE;
       --border-strong: #C0CDDC;
       --text: #0F172A;
@@ -28,7 +28,6 @@
       --primary-hover: #093E82;
       --primary-soft: #EBF3FC;
       --primary-border: #BFDBFE;
-      --amber: #D97706;
       --amber-bright: #F7941D;
       --amber-bg: #FFFBEB;
       --amber-border: #F59E0B;
@@ -38,8 +37,7 @@
       --green-border: #A7F3D0;
       --navy: #0D213A;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
-      --shadow-lg: 0 24px 56px -16px rgba(13, 33, 58, 0.22);
+      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -51,7 +49,7 @@
       --bg: #0B1120;
       --surface: #131C31;
       --surface-subtle: #1A2540;
-      --surface-nav: rgba(17, 26, 46, 0.86);
+      --surface-nav: rgba(17, 26, 46, 0.88);
       --border: #22304A;
       --border-strong: #334566;
       --text: #F1F5F9;
@@ -60,8 +58,7 @@
       --primary: #2563EB;
       --primary-hover: #3B82F6;
       --primary-soft: rgba(37, 99, 235, 0.16);
-      --primary-border: rgba(96, 165, 250, 0.30);
-      --amber: #F59E0B;
+      --primary-border: rgba(96, 165, 250, 0.32);
       --amber-bright: #F7941D;
       --amber-bg: #1C1A14;
       --amber-border: rgba(245, 158, 11, 0.55);
@@ -70,8 +67,7 @@
       --green-bg: rgba(16, 185, 129, 0.12);
       --green-border: rgba(52, 211, 153, 0.28);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.65);
+      --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
     }
 
     *, *::before, *::after {
@@ -107,7 +103,7 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -148,7 +144,7 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(13, 33, 58, 0.24);
+      box-shadow: 0 4px 12px rgba(13, 33, 58, 0.22);
     }
 
     .brand-icon svg {
@@ -160,7 +156,7 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -224,7 +220,7 @@
       color: #FFFFFF;
       font-size: 13.5px;
       font-weight: 600;
-      transition: background-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 0.15s ease;
     }
 
     .btn-nav:hover {
@@ -257,7 +253,7 @@
       display: inline-flex;
       align-items: center;
       min-height: 36px;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -267,39 +263,32 @@
       flex-shrink: 0;
     }
 
-    .mobile-nav a:active {
-      color: var(--primary);
-      border-color: var(--primary-border);
-      background: var(--primary-soft);
-    }
-
     /* Hero */
     .hero {
-      padding: 56px 0 64px;
+      padding: 80px 0 72px;
       border-bottom: 1px solid var(--border);
       background:
-        radial-gradient(900px 420px at 85% 0%, rgba(11, 78, 162, 0.08), transparent 65%),
-        radial-gradient(600px 320px at 10% 10%, rgba(247, 148, 29, 0.06), transparent 60%);
+        radial-gradient(880px 400px at 50% -10%, rgba(11, 78, 162, 0.09), transparent 68%),
+        radial-gradient(520px 280px at 15% 15%, rgba(247, 148, 29, 0.05), transparent 65%);
     }
 
     [data-theme="dark"] .hero {
       background:
-        radial-gradient(900px 420px at 85% 0%, rgba(37, 99, 235, 0.16), transparent 65%),
-        radial-gradient(600px 320px at 10% 10%, rgba(247, 148, 29, 0.08), transparent 60%);
+        radial-gradient(880px 400px at 50% -10%, rgba(37, 99, 235, 0.18), transparent 68%),
+        radial-gradient(520px 280px at 15% 15%, rgba(247, 148, 29, 0.07), transparent 65%);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -307,7 +296,7 @@
       font-weight: 600;
       color: var(--text-secondary);
       box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .eyebrow-dot {
@@ -318,19 +307,19 @@
     }
 
     h1 {
-      font-size: clamp(32px, 4.4vw, 48px);
+      font-size: clamp(34px, 5vw, 54px);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.032em;
       color: var(--text);
       text-wrap: balance;
     }
 
     .hero-lead {
-      margin-top: 18px;
-      font-size: 17px;
+      margin: 20px auto 0;
+      font-size: clamp(16px, 2vw, 18px);
       color: var(--text-secondary);
-      max-width: 540px;
+      max-width: 600px;
       line-height: 1.65;
     }
 
@@ -338,8 +327,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 32px;
     }
 
     .btn-primary {
@@ -348,20 +338,20 @@
       justify-content: center;
       gap: 10px;
       min-height: 52px;
-      padding: 0 24px;
+      padding: 0 26px;
       border-radius: 12px;
       background: var(--primary);
       color: #FFFFFF;
       font-size: 15.5px;
       font-weight: 600;
-      box-shadow: 0 8px 20px -6px rgba(11, 78, 162, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(11, 78, 162, 0.42);
       transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
 
     .btn-primary:hover {
       background: var(--primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 12px 24px -6px rgba(11, 78, 162, 0.5);
+      box-shadow: 0 12px 24px -6px rgba(11, 78, 162, 0.48);
     }
 
     .btn-primary:active {
@@ -374,7 +364,7 @@
       justify-content: center;
       gap: 8px;
       min-height: 52px;
-      padding: 0 20px;
+      padding: 0 22px;
       border-radius: 12px;
       background: var(--surface);
       color: var(--text);
@@ -389,785 +379,43 @@
     }
 
     .download-meta {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 13px;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
-    }
-
-    .download-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px 12px;
     }
 
     .trust-strip {
-      margin-top: 30px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+      max-width: 760px;
+      margin: 40px auto 0;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
+      text-align: left;
     }
 
     .trust-item {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 10px;
       font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .trust-item svg {
       flex-shrink: 0;
       margin-top: 1px;
       color: var(--green);
-    }
-
-    /* Phone Mockup */
-    .phone-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .phone-frame {
-      width: 100%;
-      max-width: 340px;
-      background: #0D213A;
-      border-radius: 34px;
-      padding: 11px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .phone-screen {
-      background: var(--bg);
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .app-statusbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px 6px;
-      background: var(--surface);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .app-header {
-      background: var(--surface);
-      padding: 6px 14px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .app-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .app-ac-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .app-ac-pill .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .app-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-top: 10px;
-      padding: 3px;
-      border-radius: 9px;
-      background: var(--surface-subtle);
-    }
-
-    .app-tab {
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 0;
-      border-radius: 7px;
-      color: var(--text-muted);
-    }
-
-    .app-tab.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    [data-theme="dark"] .app-tab.active {
-      color: #93C5FD;
-    }
-
-    .app-body {
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .doc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .doc-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .ata-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    [data-theme="dark"] .ata-code {
-      color: #60A5FA;
-    }
-
-    .eff-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-
-    .doc-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .doc-caution {
-      margin-top: 9px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--amber-bg);
-      border-left: 3px solid var(--amber-border);
-      font-size: 11px;
-      color: var(--amber-text);
-      line-height: 1.4;
-    }
-
-    .doc-caution strong {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
-
-    .doc-steps {
-      margin-top: 9px;
-      display: grid;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .doc-step {
-      display: flex;
-      gap: 7px;
-      align-items: flex-start;
-    }
-
-    .doc-step-num {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      min-width: 18px;
-    }
-
-    .doc-pdf-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .doc-pdf-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pdf-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    [data-theme="dark"] .pdf-tag {
-      color: #93C5FD;
-    }
-
-    /* Screenshot Gallery */
-    .screens-track {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .screen-slide {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      cursor: pointer;
-      text-align: left;
-      font: inherit;
-      color: inherit;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .screen-slide:hover {
-      border-color: var(--primary-border);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .screen-slide:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .mini-phone {
-      width: 100%;
-      background: #0D213A;
-      border-radius: 26px;
-      padding: 8px;
-      box-shadow: 0 14px 28px -12px rgba(13, 33, 58, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mini-screen {
-      --ms-bg: #F4F6FA;
-      --ms-surface: #FFFFFF;
-      --ms-subtle: #EDF2F7;
-      --ms-border: #DCE4EE;
-      --ms-text: #0F172A;
-      --ms-secondary: #334155;
-      --ms-muted: #526277;
-      --ms-primary: #0B4EA2;
-      --ms-primary-soft: #EBF3FC;
-      --ms-amber-bg: #FFFBEB;
-      --ms-amber-border: #F59E0B;
-      --ms-amber-text: #92400E;
-      --ms-green: #059669;
-      background: var(--ms-bg);
-      color: var(--ms-text);
-      border-radius: 19px;
-      overflow: hidden;
-      border: 1px solid var(--ms-border);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 360px;
-      font-size: 11px;
-      line-height: 1.35;
-    }
-
-    [data-theme="dark"] .mini-screen:not(.force-dark) {
-      --ms-bg: #0B1120;
-      --ms-surface: #131C31;
-      --ms-subtle: #1A2540;
-      --ms-border: #22304A;
-      --ms-text: #F1F5F9;
-      --ms-secondary: #CBD5E1;
-      --ms-muted: #94A3B8;
-      --ms-primary: #60A5FA;
-      --ms-primary-soft: rgba(37, 99, 235, 0.18);
-      --ms-amber-bg: #1C1A14;
-      --ms-amber-border: #F59E0B;
-      --ms-amber-text: #FBBF24;
-      --ms-green: #34D399;
-    }
-
-    .mini-screen.force-dark {
-      --ms-bg: #0B1120;
-      --ms-surface: #131C31;
-      --ms-subtle: #1A2540;
-      --ms-border: #22304A;
-      --ms-text: #F1F5F9;
-      --ms-secondary: #CBD5E1;
-      --ms-muted: #94A3B8;
-      --ms-primary: #60A5FA;
-      --ms-primary-soft: rgba(37, 99, 235, 0.18);
-      --ms-amber-bg: #1C1A14;
-      --ms-amber-border: #F59E0B;
-      --ms-amber-text: #FBBF24;
-      --ms-green: #34D399;
-    }
-
-    .ms-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 12px 4px;
-      background: var(--ms-surface);
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--ms-muted);
-    }
-
-    .ms-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 6px 10px 9px;
-      background: var(--ms-surface);
-      border-bottom: 1px solid var(--ms-border);
-    }
-
-    .ms-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: var(--ms-subtle);
-      border: 1px solid var(--ms-border);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--ms-text);
-    }
-
-    .ms-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--ms-green);
-      flex-shrink: 0;
-    }
-
-    .ms-tabs-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 19px;
-      height: 19px;
-      padding: 0 4px;
-      border-radius: 5px;
-      border: 1.5px solid var(--ms-primary);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--ms-primary);
-    }
-
-    .ms-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .ms-search {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: var(--ms-surface);
-      border: 1px solid var(--ms-border);
-      color: var(--ms-muted);
-      font-size: 10px;
-      font-family: var(--font-mono);
-    }
-
-    .ms-search strong {
-      color: var(--ms-text);
-      font-weight: 600;
-    }
-
-    .ms-label {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ms-muted);
-      margin-top: 2px;
-    }
-
-    .ms-manual-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-
-    .ms-manual-card {
-      background: var(--ms-surface);
-      border: 1px solid var(--ms-border);
-      border-radius: 8px;
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .ms-manual-card strong {
-      display: block;
-      font-size: 11px;
-      color: var(--ms-primary);
-    }
-
-    .ms-manual-card span {
-      display: block;
-      font-size: 8.5px;
-      color: var(--ms-muted);
-      margin-top: 1px;
-    }
-
-    .ms-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 7px 8px;
-      border-radius: 8px;
-      background: var(--ms-surface);
-      border: 1px solid var(--ms-border);
-    }
-
-    .ms-row-main {
-      min-width: 0;
-    }
-
-    .ms-row-code {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--ms-primary);
-    }
-
-    .ms-row-title {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ms-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ms-row-sub {
-      display: block;
-      font-size: 8.5px;
-      color: var(--ms-muted);
-    }
-
-    .ms-doc-card {
-      background: var(--ms-surface);
-      border: 1px solid var(--ms-border);
-      border-radius: 9px;
-      padding: 9px;
-    }
-
-    .ms-doc-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 4px;
-    }
-
-    .ms-eff {
-      font-family: var(--font-mono);
-      font-size: 8.5px;
-      font-weight: 600;
-      padding: 1.5px 5px;
-      border-radius: 4px;
-      background: var(--ms-amber-bg);
-      color: var(--ms-amber-text);
-      border: 1px solid var(--ms-amber-border);
-    }
-
-    .ms-doc-title {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ms-text);
-      margin-bottom: 6px;
-    }
-
-    .ms-caution {
-      padding: 6px 7px;
-      border-radius: 6px;
-      background: var(--ms-amber-bg);
-      border-left: 2.5px solid var(--ms-amber-border);
-      font-size: 9px;
-      color: var(--ms-amber-text);
-      margin-bottom: 6px;
-    }
-
-    .ms-step {
-      display: flex;
-      gap: 5px;
-      font-size: 9.2px;
-      color: var(--ms-secondary);
-      margin-top: 4px;
-    }
-
-    .ms-step span:first-child {
-      font-family: var(--font-mono);
-      color: var(--ms-muted);
-      font-weight: 600;
-    }
-
-    .ms-pdf-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 8px;
-      border-radius: 8px;
-      background: var(--ms-surface);
-      border: 1px solid var(--ms-border);
-      font-size: 9.5px;
-      font-weight: 600;
-      color: var(--ms-text);
-      margin-top: auto;
-    }
-
-    .ms-pdf-tag {
-      font-family: var(--font-mono);
-      font-size: 8.5px;
-      padding: 1.5px 5px;
-      border-radius: 4px;
-      background: var(--ms-primary-soft);
-      color: var(--ms-primary);
-      margin-right: 5px;
-    }
-
-    .screen-caption h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .screen-caption p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    .screen-zoom-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--primary);
-      margin-top: 6px;
-    }
-
-    [data-theme="dark"] .screen-zoom-hint {
-      color: #60A5FA;
-    }
-
-    .carousel-dots {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .carousel-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: 0;
-      padding: 0;
-      background: var(--border-strong);
-      cursor: pointer;
-      transition: width 0.2s ease, background-color 0.2s ease;
-    }
-
-    .carousel-dot.active {
-      width: 24px;
-      background: var(--primary);
-    }
-
-    /* Lightbox modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(11, 17, 32, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-panel {
-      width: 100%;
-      max-width: 390px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-
-    .lightbox-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .lightbox-head h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .lightbox-head p {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .lightbox-close {
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .lightbox-stage .mini-screen {
-      min-height: 420px;
-      font-size: 12px;
-    }
-
-    /* Mobile sticky bottom CTA */
-    .mobile-sticky-cta {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      background: var(--surface-nav);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
-      transform: translateY(100%);
-      transition: transform 0.22s ease;
-    }
-
-    .mobile-sticky-cta.visible {
-      transform: translateY(0);
-    }
-
-    .sticky-info {
-      min-width: 0;
-    }
-
-    .sticky-info strong {
-      display: block;
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .sticky-info span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .sticky-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 11px;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 600;
-      flex-shrink: 0;
     }
 
     /* Sections */
@@ -1182,8 +430,8 @@
     }
 
     .section-head {
-      max-width: 640px;
-      margin-bottom: 40px;
+      max-width: 620px;
+      margin-bottom: 38px;
     }
 
     .section-kicker {
@@ -1214,8 +462,10 @@
       color: var(--text-secondary);
     }
 
-    /* Feature Grid */
-    .feature-grid {
+    /* Grids */
+    .feature-grid,
+    .security-grid,
+    .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
@@ -1228,10 +478,6 @@
       padding: 24px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .section-alt .card {
-      background: var(--bg);
     }
 
     .card:hover {
@@ -1255,24 +501,21 @@
       color: #60A5FA;
     }
 
-    .card h3 {
+    .card h3,
+    .security-card h3,
+    .step-card h3 {
       font-size: 16px;
       font-weight: 700;
       margin-bottom: 8px;
       color: var(--text);
     }
 
-    .card p {
+    .card p,
+    .security-card p,
+    .step-card p {
       font-size: 14px;
       color: var(--text-secondary);
       line-height: 1.55;
-    }
-
-    /* Security Grid */
-    .security-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
     }
 
     .security-card {
@@ -1285,7 +528,6 @@
     .security-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
@@ -1295,18 +537,6 @@
       color: var(--green);
       border: 1px solid var(--green-border);
       margin-bottom: 14px;
-    }
-
-    .security-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .security-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.55;
     }
 
     .disclaimer-box {
@@ -1328,19 +558,11 @@
       margin-top: 2px;
     }
 
-    /* Install Steps */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px;
-      position: relative;
     }
 
     .step-num {
@@ -1361,21 +583,9 @@
       background: var(--primary);
     }
 
-    .step-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .step-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
     /* Release Box */
     .release-panel {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 28px;
@@ -1383,7 +593,6 @@
       grid-template-columns: 1fr auto;
       gap: 24px;
       align-items: center;
-      box-shadow: var(--shadow-sm);
     }
 
     .release-header {
@@ -1407,7 +616,7 @@
     .release-notes {
       font-size: 14.5px;
       color: var(--text-secondary);
-      max-width: 620px;
+      max-width: 600px;
       white-space: pre-line;
     }
 
@@ -1451,18 +660,61 @@
       color: var(--text);
     }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .screens-track {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    /* Mobile sticky bottom CTA */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--surface-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.22s ease;
     }
 
+    .mobile-sticky-cta.visible {
+      transform: translateY(0);
+    }
+
+    .sticky-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .sticky-info span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
       .feature-grid,
       .security-grid,
       .steps-grid {
@@ -1499,46 +751,20 @@
         display: block;
       }
       .hero {
-        padding: 28px 0 42px;
+        padding: 44px 0 48px;
       }
       .section {
         padding: 48px 0;
-      }
-      .screens-section-inner {
-        padding: 0;
-      }
-      .screens-section-inner .section-head {
-        padding: 0 16px;
-        margin-bottom: 24px;
-      }
-      .screens-track {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 14px;
-        padding: 4px 16px 12px;
-        scrollbar-width: none;
-      }
-      .screens-track::-webkit-scrollbar {
-        display: none;
-      }
-      .screen-slide {
-        flex: 0 0 84%;
-        scroll-snap-align: center;
-        padding: 14px;
-      }
-      .screen-slide:hover {
-        transform: none;
-      }
-      .carousel-dots {
-        display: flex;
       }
       .feature-grid,
       .security-grid,
       .steps-grid,
       .trust-strip {
         grid-template-columns: 1fr;
+      }
+      .trust-strip {
+        padding: 16px 18px;
+        margin-top: 32px;
       }
       .cta-row .btn-primary,
       .cta-row .btn-secondary,
@@ -1557,12 +783,6 @@
     @media (max-width: 420px) {
       .topbar .version-pill {
         display: none;
-      }
-      .phone-frame {
-        max-width: 300px;
-      }
-      .screen-slide {
-        flex: 0 0 88%;
       }
     }
 
@@ -1598,7 +818,6 @@
       </a>
 
       <nav class="nav-links" aria-label="Sayfa içi bağlantılar">
-        <a href="#ekranlar">Ekranlar</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#guvenlik">Güvenlik</a>
         <a href="#kurulum">Kurulum</a>
@@ -1627,7 +846,6 @@
     </div>
     <nav class="mobile-nav" aria-label="Hızlı bölüm menüsü">
       <div class="mobile-nav-inner">
-        <a href="#ekranlar">Ekranlar</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#guvenlik">Güvenlik</a>
         <a href="#kurulum">Kurulum</a>
@@ -1638,8 +856,8 @@
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
+      <div class="container">
+        <div class="hero-inner">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Android • Uçak Bakım Dokümantasyonu
@@ -1672,294 +890,30 @@
             <span>•</span>
             <span>GitHub Releases</span>
           </div>
+        </div>
 
-          <div class="trust-strip">
-            <div class="trust-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>Doğrudan HTTPS SSO girişi, ara sunucu yok</span>
-            </div>
-            <div class="trust-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-              <span>Android Keystore (AES-256-GCM) şifreleme</span>
-            </div>
-            <div class="trust-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>Reklamsız, ücretsiz ve izleyici içermez</span>
-            </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Doğrudan HTTPS SSO girişi, ara sunucu yok</span>
           </div>
-        </div>
-
-        <div class="phone-wrap" aria-label="ATA Docs uygulama arayüzü önizlemesi">
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="app-statusbar">
-                <span>09:41</span>
-                <span>ATA Docs</span>
-                <span>5G</span>
-              </div>
-              <div class="app-header">
-                <div class="app-header-row">
-                  <div class="app-ac-pill">
-                    <span class="dot" aria-hidden="true"></span>
-                    B737-800 · FLEET
-                  </div>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted)" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"/>
-                    <path d="m21 21-4.3-4.3"/>
-                  </svg>
-                </div>
-                <div class="app-tabs" role="presentation">
-                  <div class="app-tab active">AMM</div>
-                  <div class="app-tab">IPC</div>
-                  <div class="app-tab">FIM</div>
-                </div>
-              </div>
-              <div class="app-body">
-                <div class="doc-card">
-                  <div class="doc-meta-row">
-                    <span class="ata-code">TASK 27-51-00-400-801</span>
-                    <span class="eff-badge">EFF: ALL</span>
-                  </div>
-                  <div class="doc-title">Trailing Edge Flap Actuator — Installation</div>
-                  <div class="doc-caution">
-                    <strong>CAUTION</strong>
-                    Make sure hydraulic system A and B are depressurized before actuator removal.
-                  </div>
-                  <div class="doc-steps">
-                    <div class="doc-step">
-                      <span class="doc-step-num">1.</span>
-                      <span>Verify circuit breakers are open and collared per AMM 27-51-00.</span>
-                    </div>
-                    <div class="doc-step">
-                      <span class="doc-step-num">2.</span>
-                      <span>Align spherical bearing and torque attach bolts to specification.</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="doc-pdf-row">
-                  <div class="doc-pdf-left">
-                    <span class="pdf-tag">PDF</span>
-                    <span>Figure 401 — Actuator Assembly</span>
-                  </div>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted)" aria-hidden="true">
-                    <path d="m9 18 6-6-6-6"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Android Keystore (AES-256-GCM) şifreleme</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="ekranlar">
-      <div class="container screens-section-inner">
-        <div class="section-head">
-          <div class="section-kicker">Uygulama Ekranları</div>
-          <h2>Gerçek saha akışına göre tasarlanmış arayüz</h2>
-          <p class="section-desc">
-            Ana ekrandan ATA bölüm ağacına, doküman okuyucudan gece kokpit moduna kadar her ekran tek elle hızlı kullanım için optimize edildi. Büyütmek için bir ekrana dokunun.
-          </p>
-        </div>
-
-        <div class="screens-track" id="screens-track">
-          <button class="screen-slide" type="button" data-screen-title="Ana Ekran &amp; Filo Seçimi" data-screen-desc="Kuyruk numarasıyla hızlı arama, şirket/uçak seçici ve AMM, IPC, FIM kısayol kartları.">
-            <div class="mini-phone">
-              <div class="mini-screen">
-                <div class="ms-status"><span>09:41</span><span>ATA Docs</span><span>5G</span></div>
-                <div class="ms-topbar">
-                  <span class="ms-pill"><span class="ms-dot"></span>B737-800</span>
-                  <span class="ms-pill">THY</span>
-                </div>
-                <div class="ms-body">
-                  <div class="ms-search">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <strong>TC-JHG</strong>
-                  </div>
-                  <div class="ms-label">Dokümanlar</div>
-                  <div class="ms-manual-grid">
-                    <div class="ms-manual-card"><strong>AMM</strong><span>Rev 142</span></div>
-                    <div class="ms-manual-card"><strong>IPC</strong><span>Rev 139</span></div>
-                    <div class="ms-manual-card"><strong>FIM</strong><span>Rev 140</span></div>
-                  </div>
-                  <div class="ms-label">Son Açılanlar</div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">AMM 27-51-00</span>
-                      <span class="ms-row-title">Trailing Edge Flap Actuator</span>
-                    </div>
-                  </div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">IPC 32-41-11</span>
-                      <span class="ms-row-title">Main Wheel Brake Assembly</span>
-                    </div>
-                  </div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">FIM 29-11</span>
-                      <span class="ms-row-title">Hydraulic System A Low Press</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="screen-caption">
-              <h3>Ana Ekran &amp; Filo Seçimi</h3>
-              <p>Kuyruk arama, hızlı manuel kartları ve son açılan dokümanlar.</p>
-              <span class="screen-zoom-hint">Büyütmek için dokun</span>
-            </div>
-          </button>
-
-          <button class="screen-slide" type="button" data-screen-title="ATA Bölüm Ağacı (TOC)" data-screen-desc="İçindekiler filtresi, çoklu sekme sayacı ve hiyerarşik ATA bölüm gezintisi.">
-            <div class="mini-phone">
-              <div class="mini-screen">
-                <div class="ms-status"><span>09:41</span><span>ATA Docs</span><span>5G</span></div>
-                <div class="ms-topbar">
-                  <span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                    <span class="ms-pill">AMM</span>
-                  </span>
-                  <span class="ms-tabs-badge">3</span>
-                </div>
-                <div class="ms-body">
-                  <div class="ms-search">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <span>ATA veya başlık filtrele…</span>
-                  </div>
-                  <div class="ms-label">B737-800 · AMM Bölümleri</div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">ATA 24</span>
-                      <span class="ms-row-title">Electrical Power</span>
-                      <span class="ms-row-sub">12 alt başlık</span>
-                    </div>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">ATA 27</span>
-                      <span class="ms-row-title">Flight Controls</span>
-                      <span class="ms-row-sub">18 alt başlık</span>
-                    </div>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">ATA 29</span>
-                      <span class="ms-row-title">Hydraulic Power</span>
-                      <span class="ms-row-sub">9 alt başlık</span>
-                    </div>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </div>
-                  <div class="ms-row">
-                    <div class="ms-row-main">
-                      <span class="ms-row-code">ATA 32</span>
-                      <span class="ms-row-title">Landing Gear</span>
-                      <span class="ms-row-sub">14 alt başlık</span>
-                    </div>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted);flex-shrink:0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="screen-caption">
-              <h3>ATA Bölüm Ağacı (TOC)</h3>
-              <p>Anlık filtreleme ve çoklu sekme desteğiyle hızlı gezinme.</p>
-              <span class="screen-zoom-hint">Büyütmek için dokun</span>
-            </div>
-          </button>
-
-          <button class="screen-slide" type="button" data-screen-title="Doküman Okuyucu &amp; PDF" data-screen-desc="Mobil uyumlu prosedür adımları, uyarı kutuları, geçerlilik etiketleri ve yerleşik PDF görüntüleyici.">
-            <div class="mini-phone">
-              <div class="mini-screen">
-                <div class="ms-status"><span>09:41</span><span>ATA Docs</span><span>5G</span></div>
-                <div class="ms-topbar">
-                  <span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                    <span class="ms-pill">TASK 27-51</span>
-                  </span>
-                  <span class="ms-tabs-badge">3</span>
-                </div>
-                <div class="ms-body">
-                  <div class="ms-doc-card">
-                    <div class="ms-doc-meta">
-                      <span class="ms-row-code">27-51-00-400-801</span>
-                      <span class="ms-eff">EFF: ALL</span>
-                    </div>
-                    <div class="ms-doc-title">Trailing Edge Flap Actuator — Installation</div>
-                    <div class="ms-caution">
-                      <strong>CAUTION:</strong> Make sure hydraulic system A and B are depressurized before work.
-                    </div>
-                    <div class="ms-step"><span>1.</span><span>Verify circuit breakers are open and collared per AMM 27-51-00.</span></div>
-                    <div class="ms-step"><span>2.</span><span>Install spherical bearing and torque attach bolts to limit.</span></div>
-                    <div class="ms-step"><span>3.</span><span>Connect hydraulic lines and check for leaks at operating pressure.</span></div>
-                  </div>
-                  <div class="ms-pdf-bar">
-                    <span><span class="ms-pdf-tag">PDF</span>Figure 401 — Assembly</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted)" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="screen-caption">
-              <h3>Doküman Okuyucu &amp; PDF</h3>
-              <p>Temiz prosedür adımları, uyarı blokları ve yerleşik PDF şemalar.</p>
-              <span class="screen-zoom-hint">Büyütmek için dokun</span>
-            </div>
-          </button>
-
-          <button class="screen-slide" type="button" data-screen-title="Gece Kokpit Modu" data-screen-desc="Gece vardiyasında göz yormayan koyu kokpit paleti ve yüksek kontrastlı FIM arıza izolasyon görünümü.">
-            <div class="mini-phone">
-              <div class="mini-screen force-dark">
-                <div class="ms-status"><span>02:18</span><span>ATA Docs</span><span>5G</span></div>
-                <div class="ms-topbar">
-                  <span class="ms-pill"><span class="ms-dot"></span>FIM · NIGHT</span>
-                  <span class="ms-tabs-badge">2</span>
-                </div>
-                <div class="ms-body">
-                  <div class="ms-doc-card">
-                    <div class="ms-doc-meta">
-                      <span class="ms-row-code">FIM 27-51 TASK 801</span>
-                      <span class="ms-eff">DARK</span>
-                    </div>
-                    <div class="ms-doc-title">Flap Asymmetry Fault Isolation</div>
-                    <div class="ms-caution">
-                      <strong>CAUTION:</strong> Ensure flap area is clear of personnel and equipment.
-                    </div>
-                    <div class="ms-step"><span>A.</span><span>Check FSEU built-in test fault code on maintenance panel.</span></div>
-                    <div class="ms-step"><span>B.</span><span>Inspect left and right skew sensors for connector corrosion.</span></div>
-                    <div class="ms-step"><span>C.</span><span>Perform functional test per AMM 27-51-00-710-801.</span></div>
-                  </div>
-                  <div class="ms-pdf-bar">
-                    <span><span class="ms-pdf-tag">PDF</span>Wiring Ref — 27-51-11</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ms-muted)" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="screen-caption">
-              <h3>Gece Kokpit Modu</h3>
-              <p>Karanlık hangar ve gece vardiyası için göz yormayan koyu tema.</p>
-              <span class="screen-zoom-hint">Büyütmek için dokun</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="carousel-dots" id="carousel-dots" aria-label="Ekran seçici">
-          <button class="carousel-dot active" type="button" aria-label="1. ekran: Ana Ekran"></button>
-          <button class="carousel-dot" type="button" aria-label="2. ekran: ATA Bölüm Ağacı"></button>
-          <button class="carousel-dot" type="button" aria-label="3. ekran: Doküman Okuyucu"></button>
-          <button class="carousel-dot" type="button" aria-label="4. ekran: Gece Kokpit Modu"></button>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Reklamsız, ücretsiz ve izleyici içermez</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1992,7 +946,7 @@
                 <line x1="12" y1="18" x2="12.01" y2="18"/>
               </svg>
             </div>
-            <h3>Mobil Odaklı Okuyucu & PDF</h3>
+            <h3>Mobil Odaklı Okuyucu &amp; PDF</h3>
             <p>Dokümanlar telefon ekranına uygun biçimlendirilir; teknik çizimler ve şemalar yerleşik yerel PDF görüntüleyiciyle açılır.</p>
           </article>
 
@@ -2003,7 +957,7 @@
                 <path d="m21 21-4.3-4.3"/>
               </svg>
             </div>
-            <h3>Hızlı Filo & Kuyruk Seçimi</h3>
+            <h3>Hızlı Filo &amp; Kuyruk Seçimi</h3>
             <p>Şirket, uçak tipi ve kuyruk seçimleri akıllı önbellekleme sayesinde tekrar eden sorgularda zaman kaybettirmez.</p>
           </article>
 
@@ -2014,7 +968,7 @@
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>
               </svg>
             </div>
-            <h3>Gündüz Hangar & Gece Kokpit</h3>
+            <h3>Gündüz Hangar &amp; Gece Kokpit</h3>
             <p>Açık havada yüksek okunabilirlik sunan aydınlık tema ve gece vardiyasında göz yormayan koyu kokpit teması.</p>
           </article>
 
@@ -2050,7 +1004,7 @@
     <section class="section section-alt" id="guvenlik">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Güvenlik & Gizlilik</div>
+          <div class="section-kicker">Güvenlik &amp; Gizlilik</div>
           <h2>Hesabınız yalnızca resmi portal ile konuşur</h2>
           <p class="section-desc">
             ATA Docs kurumsal hesap güvenliğini önceliklendirir; üçüncü parti sunucu, takip kodu veya veri toplama altyapısı kullanmaz.
@@ -2161,7 +1115,6 @@
     <div class="container footer-inner">
       <div>ATA Docs • Uçak bakım dokümantasyonu için mobil Android istemcisi.</div>
       <div class="footer-links">
-        <a href="#ekranlar">Ekranlar</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#guvenlik">Güvenlik</a>
         <a href="#kurulum">Kurulum</a>
@@ -2185,27 +1138,8 @@
     </a>
   </div>
 
-  <div class="lightbox" id="screen-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="lightbox-panel">
-      <div class="lightbox-head">
-        <div>
-          <h3 id="lightbox-title">Ekran Önizlemesi</h3>
-          <p id="lightbox-desc"></p>
-        </div>
-        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Kapat">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <div class="lightbox-stage" id="lightbox-stage"></div>
-    </div>
-  </div>
-
   <script>
     (function () {
-      // Theme toggle (defaults to light Swiss Cockpit, remembers user choice)
       const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
       const iconMoon = document.getElementById("icon-moon");
@@ -2234,71 +1168,6 @@
         localStorage.setItem("ata-docs-theme", next);
       });
 
-      // Screenshot carousel pagination dots (mobile)
-      const track = document.getElementById("screens-track");
-      const slides = track ? Array.from(track.querySelectorAll(".screen-slide")) : [];
-      const dots = Array.from(document.querySelectorAll("#carousel-dots .carousel-dot"));
-
-      dots.forEach(function (dot, idx) {
-        dot.addEventListener("click", function () {
-          if (!slides[idx]) return;
-          slides[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        });
-      });
-
-      if (track && slides.length && "IntersectionObserver" in window) {
-        const slideObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            const idx = slides.indexOf(entry.target);
-            if (idx === -1) return;
-            dots.forEach(function (d, i) {
-              d.classList.toggle("active", i === idx);
-            });
-          });
-        }, { root: track, threshold: 0.6 });
-        slides.forEach(function (s) { slideObserver.observe(s); });
-      }
-
-      // Lightbox zoom modal for screenshot previews
-      const lightbox = document.getElementById("screen-lightbox");
-      const lightboxTitle = document.getElementById("lightbox-title");
-      const lightboxDesc = document.getElementById("lightbox-desc");
-      const lightboxStage = document.getElementById("lightbox-stage");
-      const lightboxClose = document.getElementById("lightbox-close");
-      let lastTrigger = null;
-
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        lightbox.hidden = true;
-        lightboxStage.innerHTML = "";
-        if (lastTrigger) lastTrigger.focus();
-      }
-
-      slides.forEach(function (slide) {
-        slide.addEventListener("click", function () {
-          const phone = slide.querySelector(".mini-phone");
-          if (!phone) return;
-          lastTrigger = slide;
-          lightboxTitle.textContent = slide.getAttribute("data-screen-title") || "Ekran Önizlemesi";
-          lightboxDesc.textContent = slide.getAttribute("data-screen-desc") || "";
-          lightboxStage.innerHTML = "";
-          lightboxStage.appendChild(phone.cloneNode(true));
-          lightbox.hidden = false;
-          lightbox.classList.add("open");
-          lightboxClose.focus();
-        });
-      });
-
-      lightboxClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
-      });
-
-      // Sticky bottom CTA on mobile after hero button scrolls out
       const heroBtn = document.getElementById("hero-download-btn");
       const stickyCta = document.getElementById("mobile-sticky-cta");
       if (heroBtn && stickyCta && "IntersectionObserver" in window) {
@@ -2310,7 +1179,6 @@
         ctaObserver.observe(heroBtn);
       }
 
-      // Hydrate latest release info from GitHub Releases API
       fetch("https://api.github.com/repos/furkankostik-crypto/ata-docs-releases/releases/latest")
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (rel) {
